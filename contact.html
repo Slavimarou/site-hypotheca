@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande de Rappel | Hypotheca.fr</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Hypotheca.fr</a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#solutions" class="nav-link">Solutions</a></li>
+                    <li><a href="index.html#process" class="nav-link">Comment ça marche</a></li>
+                    <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="index.html#about" class="nav-link">Qui sommes-nous</a></li>
+                    <!-- Active state for contact page button could be different but keeping consistent -->
+                    <li><a href="contact.html" class="btn btn-primary btn-small">Être rappelé(e)</a></li>
+                </ul>
+            </nav>
+
+            <div class="mobile-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 120px; padding-bottom: 80px;">
+        <div class="container">
+
+            <!-- Intro -->
+            <div class="text-center mb-large fade-in">
+                <h1>Demande de rappel confidentielle</h1>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--color-text-secondary);">Donnez-nous
+                    l’essentiel. Nous vous rappelons pour clarifier votre besoin et voir quelles options sont
+                    envisageables. Sans engagement.</p>
+                <div class="trust-bullets"
+                    style="flex-direction: row; justify-content: center; margin-top: 20px; gap: 20px; flex-wrap: wrap;">
+                    <div class="trust-item"><span style="color:var(--color-accent)">✓</span> Confidentialité</div>
+                    <div class="trust-item"><span style="color:var(--color-accent)">✓</span> Réponse claire</div>
+                    <div class="trust-item"><span style="color:var(--color-accent)">✓</span> Aucun engagement</div>
+                </div>
+            </div>
+
+            <!-- Multi-step Form -->
+            <div class="form-container fade-in">
+                <div class="progress-bar">
+                    <div class="progress-step active">1</div>
+                    <div class="progress-step">2</div>
+                    <div class="progress-step">3</div>
+                </div>
+
+                <form id="contactForm">
+
+                    <!-- STEP 1 -->
+                    <div class="form-step active" data-step="1">
+                        <div class="form-group">
+                            <label class="form-label" for="propertyValue">Valeur du bien (estimée) *</label>
+                            <input type="number" id="propertyValue" class="form-input" placeholder="350000" required>
+                            <div class="form-helper">Même une estimation approximative suffit.</div>
+                            <div class="form-error">Indiquez une valeur approximative (ex : 250000).</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="location">Ville / Département *</label>
+                            <input type="text" id="location" class="form-input" placeholder="Lyon (69)" required>
+                            <div class="form-helper">Ex : Bordeaux (33)</div>
+                            <div class="form-error">Indiquez une ville ou un département.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="ageRange">Tranche d’âge *</label>
+                            <select id="ageRange" class="form-select" required>
+                                <option value="" disabled selected>Sélectionner...</option>
+                                <option value="<45">Moins de 45</option>
+                                <option value="45-54">45–54</option>
+                                <option value="55-64">55–64</option>
+                                <option value="65-74">65–74</option>
+                                <option value="75+">75+</option>
+                            </select>
+                            <div class="form-helper">Cela nous aide à orienter vers la bonne solution (dont le PVH).
+                            </div>
+                            <div class="form-error">Sélectionnez une tranche d’âge.</div>
+                        </div>
+
+                        <div class="text-center" style="margin-top: 30px;">
+                            <button type="button" class="btn btn-primary next-step">Continuer</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2 -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-group">
+                            <label class="form-label" for="objective">Objectif *</label>
+                            <select id="objective" class="form-select" required>
+                                <option value="" disabled selected>Sélectionner...</option>
+                                <option value="travaux">Travaux</option>
+                                <option value="soulte">Rachat de soulte / séparation / succession</option>
+                                <option value="tresorerie">Trésorerie (souffler, sécurité, imprévus)</option>
+                                <option value="dettes">Rembourser des dettes</option>
+                                <option value="perso">Projet personnel</option>
+                                <option value="pro">Projet professionnel / société / SCI</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                            <div class="form-helper">Choisissez ce qui se rapproche le plus.</div>
+                            <div class="form-error">Sélectionnez un objectif.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="details">Précisions (optionnel)</label>
+                            <textarea id="details" class="form-textarea" rows="4"
+                                placeholder="Montant souhaité approximatif, délai, contexte…"></textarea>
+                        </div>
+
+                        <div class="text-center" style="margin-top: 30px;">
+                            <button type="button" class="btn btn-primary next-step">Continuer</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 -->
+                    <div class="form-step" data-step="3">
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Téléphone *</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="06 12 34 56 78" required>
+                            <div class="form-helper">Pour vous rappeler et clarifier votre situation.</div>
+                            <div class="form-error">Indiquez un numéro valide.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email *</label>
+                            <input type="email" id="email" class="form-input" placeholder="nom@exemple.fr" required>
+                            <div class="form-helper">Pour vous envoyer un récapitulatif si besoin.</div>
+                            <div class="form-error">Indiquez un email valide.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Créneau de rappel (optionnel)</label>
+                            <input type="hidden" id="callbackTime" value="">
+                            <div class="chip-group" data-single data-input-id="callbackTime">
+                                <div class="chip" data-value="matin">Matin</div>
+                                <div class="chip" data-value="midi">Midi</div>
+                                <div class="chip" data-value="apres-midi">Après-midi</div>
+                                <div class="chip" data-value="soir">Soir</div>
+                                <div class="chip" data-value="peu-importe">Peu importe</div>
+                            </div>
+                        </div>
+
+                        <div class="text-center" style="margin-top: 30px;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Être rappelé(e)</button>
+                            <p style="margin-top: 15px; font-size: 0.85rem; color: var(--color-text-secondary);">Sans
+                                engagement. Vos informations restent confidentielles.</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Post-Submit Info -->
+            <div style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;" class="fade-in">
+                <h2 class="text-center">Après l’envoi, que se passe-t-il ?</h2>
+                <div class="trust-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div class="trust-card text-center" style="background: white; border-radius: 8px;">
+                        <h3 style="font-size: 1.2rem; color: var(--color-accent);">1. Relecture</h3>
+                        <p class="text-secondary">Nous relisons votre demande.</p>
+                    </div>
+                    <div class="trust-card text-center" style="background: white; border-radius: 8px;">
+                        <h3 style="font-size: 1.2rem; color: var(--color-accent);">2. Rappel</h3>
+                        <p class="text-secondary">Nous vous rappelons pour clarifier les éléments utiles.</p>
+                    </div>
+                    <div class="trust-card text-center" style="background: white; border-radius: 8px;">
+                        <h3 style="font-size: 1.2rem; color: var(--color-accent);">3. Etude</h3>
+                        <p class="text-secondary">Si une solution est envisageable, nous vous expliquons la suite.</p>
+                    </div>
+                </div>
+                <p class="text-center text-secondary" style="margin-top: 20px;">Délai habituel de rappel : 24–48h
+                    ouvrées</p>
+            </div>
+
+            <!-- Mini FAQ -->
+            <div style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;" class="fade-in">
+                <h2>Avant de valider</h2>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--color-primary); display: block; margin-bottom: 8px;">Est-ce payant
+                            de faire une demande ?</strong>
+                        <span class="text-secondary">La demande de rappel est gratuite. Les frais éventuels dépendent
+                            ensuite du montage et sont expliqués avant toute décision.</span>
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--color-primary); display: block; margin-bottom: 8px;">Dois-je vendre
+                            mon bien ?</strong>
+                        <span class="text-secondary">Pas forcément. Certaines solutions utilisent le bien comme garantie
+                            sans vente immédiate.</span>
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--color-primary); display: block; margin-bottom: 8px;">Que faites-vous
+                            de mes informations ?</strong>
+                        <span class="text-secondary">Elles servent uniquement à traiter votre demande. Vous pouvez
+                            demander la suppression à tout moment.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- RGPD -->
+            <div style="margin-top: 40px; padding: 20px; background-color: rgba(0,0,0,0.02); border-radius: 8px; font-size: 0.9rem;"
+                class="fade-in">
+                <h4 style="margin-bottom: 10px;">Confidentialité & RGPD</h4>
+                <p class="text-secondary">Vos informations sont utilisées uniquement pour vous recontacter et étudier
+                    votre demande. Elles ne sont pas vendues. Vous pouvez demander l’accès, la correction ou la
+                    suppression : [Email RGPD à renseigner].</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#">Particuliers</a></li>
+                        <li><a href="#">Sociétés & SCI</a></li>
+                        <li><a href="#">PVH</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Aide</h4>
+                    <ul>
+                        <li><a href="index.html#process">Comment ça marche</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="#">Qui sommes-nous</a></li>
+                        <li>Zone d’intervention [À RENSEIGNER]</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li>Réclamations [À RENSEIGNER]</li>
+                        <li>Médiation [À RENSEIGNER]</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-compliance text-secondary">
+                <p><strong>Mentions réglementaires :</strong></p>
+                <p>Statut IOBSP : [À RENSEIGNER] | N° ORIAS : [À RENSEIGNER] | Assurance RC Pro : [À RENSEIGNER]</p>
+                <p>Adresse / Email : [À RENSEIGNER]</p>
+                <p style="margin-top: 10px; font-size: 0.8em; opacity: 0.7;">[À valider selon le produit exact et la
+                    réglementation applicable.]</p>
+            </div>
+
+            <div class="credit-warning">
+                « Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous
+                engager. »
+            </div>
+
+            <div class="text-center" style="margin-top: 40px; font-size: 0.8rem; opacity: 0.5;">
+                &copy; 2026 Hypotheca.fr. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
