@@ -25,9 +25,8 @@
 
             <nav>
                 <ul class="nav-links">
+
                     <li><a href="index.html#solutions" class="nav-link">Solutions</a></li>
-                    <li><a href="index.html#process" class="nav-link">Comment ça marche</a></li>
-                    <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
                     <li><a href="about.html" class="nav-link">Qui sommes-nous</a></li>
                     <!-- Active state for contact page button could be different but keeping consistent -->
                     <li><a href="contact.html" class="btn btn-primary btn-small">Prendre rendez-vous</a></li>
@@ -67,27 +66,29 @@
                     <div class="progress-step">3</div>
                 </div>
 
-                <form id="contactForm">
+                <form id="contactForm" action="https://formspree.io/f/xgolaaqb" method="POST">
 
                     <!-- STEP 1 -->
                     <div class="form-step active" data-step="1">
                         <div class="form-group">
                             <label class="form-label" for="propertyValue">Valeur du bien (estimée) *</label>
-                            <input type="number" id="propertyValue" class="form-input" placeholder="350000" required>
+                            <input type="number" id="propertyValue" name="valeur_bien" class="form-input"
+                                placeholder="350000" required>
                             <div class="form-helper">Même une estimation approximative suffit.</div>
                             <div class="form-error">Indiquez une valeur approximative (ex : 250000).</div>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="location">Ville / Département *</label>
-                            <input type="text" id="location" class="form-input" placeholder="Lyon (69)" required>
+                            <input type="text" id="location" name="localisation" class="form-input"
+                                placeholder="Lyon (69)" required>
                             <div class="form-helper">Ex : Bordeaux (33)</div>
                             <div class="form-error">Indiquez une ville ou un département.</div>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="ageRange">Tranche d’âge *</label>
-                            <select id="ageRange" class="form-select" required>
+                            <select id="ageRange" name="age" class="form-select" required>
                                 <option value="" disabled selected>Sélectionner...</option>
                                 <option value="<45">Moins de 45</option>
                                 <option value="45-54">45–54</option>
@@ -109,7 +110,7 @@
                     <div class="form-step" data-step="2">
                         <div class="form-group">
                             <label class="form-label" for="objective">Objectif *</label>
-                            <select id="objective" class="form-select" required>
+                            <select id="objective" name="objectif" class="form-select" required>
                                 <option value="" disabled selected>Sélectionner...</option>
                                 <option value="travaux">Travaux</option>
                                 <option value="soulte">Rachat de soulte / séparation / succession</option>
@@ -125,7 +126,7 @@
 
                         <div class="form-group">
                             <label class="form-label" for="details">Précisions (optionnel)</label>
-                            <textarea id="details" class="form-textarea" rows="4"
+                            <textarea id="details" name="details" class="form-textarea" rows="4"
                                 placeholder="Montant souhaité approximatif, délai, contexte…"></textarea>
                         </div>
 
@@ -138,21 +139,23 @@
                     <div class="form-step" data-step="3">
                         <div class="form-group">
                             <label class="form-label" for="phone">Téléphone *</label>
-                            <input type="tel" id="phone" class="form-input" placeholder="06 12 34 56 78" required>
+                            <input type="tel" id="phone" name="telephone" class="form-input"
+                                placeholder="06 12 34 56 78" required>
                             <div class="form-helper">Pour vous rappeler et clarifier votre situation.</div>
                             <div class="form-error">Indiquez un numéro valide.</div>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="email">Email *</label>
-                            <input type="email" id="email" class="form-input" placeholder="nom@exemple.fr" required>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="nom@exemple.fr"
+                                required>
                             <div class="form-helper">Pour vous envoyer un récapitulatif si besoin.</div>
                             <div class="form-error">Indiquez un email valide.</div>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label">Créneau de rappel (optionnel)</label>
-                            <input type="hidden" id="callbackTime" value="">
+                            <input type="hidden" id="callbackTime" name="creneau_rappel" value="">
                             <div class="chip-group" data-single data-input-id="callbackTime">
                                 <div class="chip" data-value="matin">Matin</div>
                                 <div class="chip" data-value="midi">Midi</div>
@@ -237,53 +240,36 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <h4>Solutions</h4>
-                    <ul>
-                        <li><a href="#">Particuliers</a></li>
-                        <li><a href="#">Sociétés & SCI</a></li>
-                        <li><a href="#">PVH</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Aide</h4>
-                    <ul>
-                        <li><a href="index.html#process">Comment ça marche</a></li>
-                        <li><a href="index.html#faq">FAQ</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
+
                 <div>
                     <h4>Entreprise</h4>
                     <ul>
-                        <li><a href="#">Qui sommes-nous</a></li>
-                        <li>Zone d’intervention [À RENSEIGNER]</li>
+                        <li><a href="about.html">Qui sommes-nous</a></li>
+                        <li>Zone d’intervention : France entière (selon typologie)</li>
                     </ul>
                 </div>
                 <div>
                     <h4>Légal</h4>
                     <ul>
-                        <li><a href="#">Mentions légales</a></li>
-                        <li><a href="#">Confidentialité</a></li>
-                        <li><a href="#">Cookies</a></li>
-                        <li>Réclamations [À RENSEIGNER]</li>
-                        <li>Médiation [À RENSEIGNER]</li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="confidentialite.html">Confidentialité</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="reclamations.html">Réclamations</a></li>
+                        <li><a href="mediation.html">Médiation</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-compliance text-secondary">
                 <p><strong>Mentions réglementaires :</strong></p>
-                <p>Statut IOBSP : [À RENSEIGNER] | N° ORIAS : [À RENSEIGNER] | Assurance RC Pro : [À RENSEIGNER]</p>
-                <p>Adresse / Email : [À RENSEIGNER]</p>
-                <p style="margin-top: 10px; font-size: 0.8em; opacity: 0.7;">[À valider selon le produit exact et la
-                    réglementation applicable.]</p>
+                <p>Statut IOBSP : Mandataire non-exclusif | N° ORIAS : 20005343 | Assurance RC Pro : MMA n° 127.114.339
+                </p>
+                <p>Adresse / Email : 8 rue Nouvelle, 74960 Annecy / contact@hypotheca.fr</p>
+                <p style="margin-top: 10px; font-size: 0.8em; opacity: 0.7;">Un crédit vous engage et doit être
+                    remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
             </div>
 
-            <div class="credit-warning">
-                « Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous
-                engager. »
-            </div>
+
 
             <div class="text-center" style="margin-top: 40px; font-size: 0.8rem; opacity: 0.5;">
                 &copy; 2026 Hypotheca.fr. Tous droits réservés.

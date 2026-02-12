@@ -895,3 +895,35 @@ details[open] .details-content {
         display: none;
     }
 }
+
+/* CEO Portrait in About Page */
+.ceo-portrait {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    /* Circle is standard for team/profile pics in modern UI */
+    border: 2px solid var(--color-white);
+    /* White border for clean separation */
+    margin: 0 auto 16px auto;
+    display: block;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    filter: brightness(0.95);
+    /* Slightly muted by default */
+}
+
+.ceo-portrait:hover {
+    filter: brightness(1.05);
+    /* Brighter on hover */
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+    .ceo-portrait {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 24px;
+    }
+}
